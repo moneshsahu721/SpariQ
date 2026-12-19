@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!src/
+!src/**
+# Only the WebP exports are needed in the build.
+src/assets/cluster.png
+src/assets/parts.png
+!public/
+!public/**
+!scripts/build-sw.mjs
+!scripts/worker.js
+!scripts/serve.mjs

@@ -2,8 +2,17 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 
-const server = await preview({ configLoader: 'runner', preview: { port: 0, host: '127.0.0.1' } })
-const root = server.resolvedUrls.local[0]
+// An explicit origin exercises the same suite against the running Docker container.
+const origin = process.argv[2]
+const server = origin
+  ? null
+  : await preview({ configLoader: 'runner', preview: { port: 0, host: '127.0.0.1' } })
+const root = origin ? new URL('/', origin).href : server.resolvedUrls.local[0]
+if (origin) {
+  const response = await fetch(new URL('healthz', root), { signal: AbortSignal.timeout(10000) })
+  assert.equal(response.status, 200)
+  assert.equal((await response.text()).trim(), 'ok')
+}
 const b = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
 const context = await b.newContext({ viewport: { width: 1440, height: 900 } })
 const p = await context.newPage()
@@ -353,5 +362,5 @@ try {
   throw e
 } finally {
   await b.close()
-  await server.close()
+  await server?.close()
 }

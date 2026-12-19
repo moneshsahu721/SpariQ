@@ -4,8 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --configLoader runner",
-    "build": "tsc --noEmit && vite build --configLoader runner && node scripts/portable.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/serve.mjs",
+    "build:web": "tsc --noEmit && vite build --configLoader runner && node scripts/build-sw.mjs",
+    "build": "npm run build:web && node scripts/portable.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --configLoader runner",

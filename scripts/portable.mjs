@@ -1,18 +1,5 @@
 import { build } from 'vite'
-import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-const files = readdirSync('dist', { recursive: true, withFileTypes: true })
-  .filter((entry) => entry.isFile())
-  .map((e) => (e.parentPath.endsWith('assets') ? 'assets/' + e.name : e.name))
-const hash = createHash('sha256')
-for (const file of files) hash.update(readFileSync('dist/' + file))
-const sw = readFileSync('scripts/worker.js', 'utf8')
-writeFileSync(
-  'dist/sw.js',
-  sw
-    .replace('__BUILD__', hash.update(sw).digest('hex').slice(0, 12))
-    .replace(/\[\s*['"]__FILES__['"]\s*\]/, JSON.stringify(files)),
-)
+import { readFileSync, writeFileSync } from 'node:fs'
 
 // Inline chunks for the separate file:// demonstration only.
 const outDir = 'node_modules/.portable'
