@@ -1,0 +1,346 @@
+.hero-art > button {
+  position: absolute;
+  inset: 8px;
+}
+@media (max-width: 670px) {
+  .hero-art > button {
+    top: 56%;
+  }
+}
+.sourcing label.search,
+dialog label.search {
+  flex-direction: row;
+  align-items: center;
+}
+.sourcing label.search input,
+dialog label.search input {
+  flex: 1;
+  min-width: 0;
+}
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: -100px;
+  background: white;
+  color: var(--green);
+  padding: 12px;
+}
+.skip:focus {
+  top: 5px;
+}
+main.wrap[tabindex='-1']:focus {
+  outline: none;
+}
+.action-strip {
+  margin-top: 20px;
+  gap: 12px 26px;
+}
+.action-strip .link:last-child {
+  margin-left: auto;
+}
+.offline {
+  background: #fff3db;
+  color: #794309;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.workspace.slim {
+  grid-template-columns: 68px minmax(0, 1fr);
+}
+.workspace aside {
+  padding: 11px;
+  position: sticky;
+  top: 14px;
+}
+.work-links {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+}
+.work-links button {
+  padding: 10px 11px;
+  min-height: 44px;
+  gap: 10px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.work-links button:hover,
+.work-links button[aria-current],
+.radar-list [aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--green);
+}
+.work-main,
+.work-main > * {
+  min-width: 0;
+}
+.work-bar .search,
+.filter-fields .search,
+.workspace label.search {
+  flex-direction: row;
+  align-items: center;
+  background: #fff;
+}
+.work-bar .search {
+  display: flex;
+  flex: 1;
+  min-width: 160px;
+}
+.workspace .search input {
+  flex: 1;
+  min-width: 0;
+}
+.workspace .work-bar .search input:focus {
+  outline: none;
+}
+.workspace .mobile-menu {
+  display: none;
+}
+.workspace .progress > div {
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+.workspace .progress > div:not(:last-child):after {
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 13px);
+  width: calc(100% - 26px);
+  margin: 0;
+}
+.metric-grid,
+.filter-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr));
+  gap: 14px;
+}
+.metric-grid button {
+  gap: 5px;
+  align-items: start;
+  padding: 18px;
+}
+.metric-grid button:hover {
+  border-color: var(--green);
+}
+.elapsed {
+  font: 800 25px var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.inventory,
+.comparison {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.inventory th,
+.inventory td,
+.comparison th,
+.comparison td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.inventory thead,
+.comparison thead {
+  background: #f6f9f8;
+}
+.inventory th:last-child {
+  width: 96px;
+}
+.csv-line {
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.sourcing {
+  align-items: stretch;
+}
+.sourcing > .stack,
+.sourcing label,
+.sourcing .split > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sourcing .stack > section {
+  flex: 1;
+}
+.sourcing .elapsed {
+  font-size: 20px;
+}
+.radar .scope {
+  flex: 1;
+  min-height: 250px;
+  background: radial-gradient(ellipse, #dff4ed, #f6fbfa);
+  position: relative;
+  border-radius: 12px;
+}
+.scope > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scope button,
+.scope .hub {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b3dad0;
+  background: white;
+  color: var(--green);
+}
+.scope .hub {
+  top: 50%;
+  left: 50%;
+  background: var(--green);
+  color: white;
+}
+.scope button b {
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  border-radius: 20px;
+  background: #e1f2ec;
+  width: 17px;
+  font-size: 11px;
+  text-align: center;
+}
+.scope [aria-pressed='true'] {
+  border: 2px solid #e04a22;
+  color: #cb3d16;
+}
+.radar-list button {
+  display: flex;
+  padding: 8px;
+  width: 100%;
+  min-height: 44px;
+}
+details summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+details p {
+  padding-top: 6px;
+}
+.workspace p,
+.workspace small,
+.radar small {
+  color: #50645e;
+}
+.workspace .danger {
+  color: #b63627;
+}
+.workspace .stack,
+.workspace .split,
+.workspace .actions,
+.workspace label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1130px) {
+  .workspace .req-row {
+    grid-template-columns: minmax(160px, 1fr) 92px 140px 16px;
+  }
+}
+@media (max-width: 960px) {
+  .workspace,
+  .workspace.slim {
+    display: block;
+  }
+  .workspace aside {
+    display: none;
+  }
+  .workspace .mobile-menu {
+    display: inline-grid;
+  }
+}
+@media (max-width: 760px) {
+  .inventory,
+  .inventory tbody,
+  .inventory td,
+  .inventory th,
+  .inventory tr {
+    display: block;
+  }
+  .inventory thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .inventory th,
+  .inventory td {
+    border: none;
+    padding: 5px 16px;
+  }
+  .inventory tr {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .inventory .link,
+  .work-main .link,
+  .action-strip button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 670px) {
+  .workspace .req-row {
+    grid-template-columns: 1fr 17px;
+  }
+  .work-bar {
+    gap: 8px;
+  }
+  .work-bar .search {
+    order: 4;
+    flex: 1 0 100%;
+  }
+  .work-bar .btn {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .workspace .progress > div {
+    min-width: 76px;
+  }
+  .workspace .page-head > div {
+    max-width: 100%;
+  }
+  .workspace .filter-fields {
+    grid-template-columns: 1fr;
+  }
+  .comparison td,
+  .comparison th {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .action-strip {
+    gap: 4px 16px;
+  }
+  .action-strip .link:last-child {
+    margin-left: 0;
+  }
+  .workspace select {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

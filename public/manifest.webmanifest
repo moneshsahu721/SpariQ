@@ -1,0 +1,16 @@
+{
+"name":"SpareSetu Industrial Network",
+"short_name":"SpareSetu",
+"description":"Find industrial spares and coordinate emergency handovers in a local demo.",
+"start_url":"./",
+"id":"./",
+"scope":"./",
+"display":"standalone",
+"theme_color":"#00785e",
+"background_color":"#f5f7f7",
+"icons":[
+ {"src":"./icon-192.png","type":"image/png","sizes":"192x192"},
+ {"src":"./icon-512.png","type":"image/png","sizes":"512x512"},
+ {"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+]
+}
